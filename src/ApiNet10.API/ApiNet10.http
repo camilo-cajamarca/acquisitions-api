@@ -1,0 +1,83 @@
+### Test Acquisition Management API
+
+@baseUrl = http://localhost:8080
+@acquisitionId = 1
+
+GET {{baseUrl}}/api/acquisitions?pageNumber=1&pageSize=10&searchTerm=
+
+### 1. Create a new acquisition
+POST {{baseUrl}}/api/acquisitions
+Content-Type: application/json
+
+{
+  "budget": 0,
+  "unit": "",
+  "serviceType": "Sin ambiente",
+  "quantity":30000,
+  "unitValue": 3000,
+  "acquisitionDate": "2025-11-27",
+  "provider": "Laboratorios Sin ambiente S.A.",
+  "documentation": "Orden de compra No. 2023-07-20-001, factura No. 2023-07-20-001 (Actualizada)"
+}
+### 5. Update an acquisition
+PUT {{baseUrl}}/api/acquisitions/{{acquisitionId}}
+Content-Type: application/json
+
+{
+  "budget": 12000000,
+  "unit": "Dirección de Medicamentos y Tecnologías en Salud",
+  "serviceType": "Medicamentos",
+  "quantity": 12000,
+  "unitValue": 1000,
+  "acquisitionDate": "2023-07-20",
+  "provider": "Laboratorios Bayer S.A.",
+  "documentation": "Orden de compra No. 2023-07-20-001, factura No. 2023-07-20-001 (Actualizada)"
+}
+
+### 6. Deactivate an acquisition
+DELETE {{baseUrl}}/api/acquisitions/{{acquisitionId}}
+
+### 7. Test validation - negative budget (should fail)
+POST {{baseUrl}}/api/acquisitions
+Content-Type: application/json
+
+{
+  "budget": -1000,
+  "unit": "Test Unit",
+  "serviceType": "Test Service",
+  "quantity": 10,
+  "unitValue": 100,
+  "acquisitionDate": "2023-07-20",
+  "provider": "Test Provider",
+  "documentation": "Test Documentation"
+}
+
+### 8. Test validation - empty required fields (should fail)
+POST {{baseUrl}}/api/acquisitions
+Content-Type: application/json
+
+{
+  "budget": 1000,
+  "unit": "",
+  "serviceType": "",
+  "quantity": 10,
+  "unitValue": 100,
+  "acquisitionDate": "2023-07-20",
+  "provider": "",
+  "documentation": ""
+}
+
+### 9. Test validation - future date (should fail)
+POST {{baseUrl}}/api/acquisitions
+Content-Type: application/json
+
+{
+  "budget": 1000,
+  "unit": "Test Unit",
+  "serviceType": "Test Service",
+  "quantity": 10,
+  "unitValue": 100,
+  "acquisitionDate": "2030-12-31",
+  "provider": "Test Provider",
+  "documentation": "Test Documentation"
+}
